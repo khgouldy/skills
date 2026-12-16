@@ -19,8 +19,8 @@ git clone https://github.com/khgouldy/skills.git
 cd skills
 # symlink every skill into ~/.claude/skills (idempotent):
 node scripts/link-skills.mjs
-# also link into a sibling agent-hub/skills tree:
-# node scripts/link-skills.mjs --also agent-hub
+# also link into another skills tree (<dir>/skills):
+# node scripts/link-skills.mjs --also <dir>
 # dry-run:
 # node scripts/link-skills.mjs --dry-run
 ```

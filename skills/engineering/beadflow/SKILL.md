@@ -45,7 +45,7 @@ AC-1  <observable outcome, in the user's or operator's terms>
       Beads:  (filled in at Phase 4)
 ```
 
-| Level | Proof | Example in OPA |
+| Level | Proof | Example |
 |---|---|---|
 | 1 | Automated test that fails on regression, runs in the gate | a `*.spec.ts` assertion |
 | 2 | Command run once, output recorded on the bead | `npm run verify:ios:launch`, a migration dry run |
@@ -133,9 +133,8 @@ Assign per bead as labels (`tier:haiku|sonnet|sonnet-high|opus|grok`, effort low
 | Genuinely open design, security/PII invariants with no spec to transcribe | opus (rare — good planning removes most of these) |
 
 **`tier:grok`** routes a bead to a non-Anthropic executor where the repo has one
-(in OPA: `scripts/grok-dispatch.sh`, see its header). This is a billing decision.
-Implementation bills to a separate subscription while Anthropic spend stays on
-planning and review.
+(for example a repo's own `scripts/grok-dispatch.sh`; see its header). Route there
+only where the repo provides such a dispatcher.
 
 **Route by verification asymmetry, not difficulty.** You cannot assess difficulty
 before the work is done. Ask instead: *can I write a command that exits non-zero
@@ -169,8 +168,8 @@ Uniform tiers are a smell in both directions: all-opus wastes the planning you a
 
 One executor per bead, respecting `bd ready` order; parallelize only beads with no
 shared files. Anthropic tiers dispatch as a subagent (`model` param from the tier
-label). `tier:grok` beads dispatch through the repo's own dispatcher instead — in
-OPA, `npm run grok:dispatch -- run <bead-id> [--base <feature-branch>]`, which
+label). `tier:grok` beads dispatch through the repo's own dispatcher instead — for example
+`npm run grok:dispatch -- run <bead-id> [--base <feature-branch>]`, which
 provisions the worktree, carries the contract below, verifies the gate and owns the
 `bd close`. Run `--help` and read the script header rather than reconstructing its
 flags here. Dispatch prompt contract — include, in order:
