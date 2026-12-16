@@ -20,7 +20,7 @@ Fix the craft and keep the product. Features, content, section order, brand colo
 
 If copy needs sign-off, do not edit strings. List proposed wording in the report or PR instead.
 
-The full checklist (spacing, color, icons, copy, type, layout, details, states, motion) and the fix guidance are in the reference copy at /workspace/design/unslop/SKILL.md on the shared box. Read it in full before auditing.
+The core rules and fix guidance below are the checklist. Read them in full before auditing.
 
 ## Core rules (summary)
 - Spacing: a 4pt grid (4, 8, 12, 16, 20, 24, 32, 40, 48, 64), no one-off values, consistent sibling sizes, and space that shows grouping.
