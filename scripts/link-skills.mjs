@@ -5,7 +5,7 @@
 // Usage:
 //   node scripts/link-skills.mjs           # ~/.claude/skills
 //   node scripts/link-skills.mjs --dry-run
-//   node scripts/link-skills.mjs --also agent-hub
+//   node scripts/link-skills.mjs --also <dir>   # also link into <dir>/skills
 //
 // Idempotent: rewrites existing symlinks that point into this repo; refuses to
 // clobber a real directory or a symlink that points elsewhere.
@@ -20,12 +20,17 @@ import { homedir } from "node:os";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILLS_DIR = join(ROOT, "skills");
 const dryRun = process.argv.includes("--dry-run");
-const alsoHub = process.argv.includes("--also") && process.argv.includes("agent-hub");
+const alsoIdx = process.argv.indexOf("--also");
+const alsoDir = alsoIdx !== -1 ? process.argv[alsoIdx + 1] : undefined;
+if (alsoIdx !== -1 && (!alsoDir || alsoDir.startsWith("--"))) {
+  console.error("error: --also needs a directory");
+  process.exit(1);
+}
 
 const targets = [join(homedir(), ".claude", "skills")];
-if (alsoHub) {
-  // Sibling of this repo: ../agent-hub/skills
-  targets.push(resolve(ROOT, "..", "agent-hub", "skills"));
+if (alsoDir) {
+  // Another checkout or skills tree, given on the command line.
+  targets.push(resolve(alsoDir, "skills"));
 }
 
 function listSkills() {

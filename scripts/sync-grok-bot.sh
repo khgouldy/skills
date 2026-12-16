@@ -3,7 +3,7 @@
 # Copies SKILL.md only (never helpers, logs, state, dotfiles or symlinks) and warns
 # about every other file it skips.
 set -euo pipefail
-SRC="${1:-/home/box/agent-data/workflows}"
+SRC="${1:?usage: scripts/sync-grok-bot.sh <workflows-dir>}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="$ROOT/grok-bot"
 cd "$ROOT"
