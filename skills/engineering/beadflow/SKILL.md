@@ -224,8 +224,8 @@ worktree, against the base it started from; nothing has yet run on the combinati
    every level. This is the only run that counts.
 3. Record each line's result against its AC id. An unproved line blocks the epic
    even when all its beads are closed.
-4. One PR from the epic branch to main, per repo convention (draft, local gate,
-   promote). Then `bd close $EPIC`.
+4. One PR from the epic branch to main, per repo convention (local checks,
+   review, then merge when green). Then `bd close $EPIC`.
 
 If a contract line fails here, the bead that owned it reopens. Do not patch the
 integration branch directly: the fix belongs where the review trail is.
