@@ -198,10 +198,10 @@ We write our own prose, but the ideas, framing, and inspiration come from:
   distill ideas from that CC BY 4.0 corpus and related writing; prose here is
   our own rewrite for this library's skill shape.
 
-If your work inspired a skill here and you'd like different (or no) attribution,
 - **[CuriosityOS](https://github.com/CuriosityOS/full-stack-e2e-review)** — the
   `full-stack-e2e-review` skill is adapted from their MIT-licensed playbook.
 
+If your work inspired a skill here and you'd like different (or no) attribution,
 open an issue — happy to adjust.
 
 ## Documentation site
