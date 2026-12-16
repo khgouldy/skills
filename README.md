@@ -66,6 +66,7 @@ into our prose, and bump the skill here.
 | [observability-and-instrumentation](skills/engineering/observability-and-instrumentation/SKILL.md) | Instrument production code from on-call questions: structured logs, correlation ids, low-cardinality metrics, symptom alerts with runbooks. | inspired by Addy Osmani |
 | [api-and-interface-design](skills/engineering/api-and-interface-design/SKILL.md) | Contract-first APIs: consistent errors, additive changes, versioning for slow-updating mobile clients, correct idempotency keys. | inspired by Addy Osmani |
 | [shipping-and-launch](skills/engineering/shipping-and-launch/SKILL.md) | Pre-launch checklist, staged rollout, rollback triggers, and post-release checks for deploys, EAS builds, and OTA updates. | inspired by Addy Osmani / Anthropic |
+| [full-stack-e2e-review](skills/engineering/full-stack-e2e-review/SKILL.md) | Review a branch end to end across data, APIs, permissions, tests, and real browser UX, with a review matrix and proof screenshots. | adapted from CuriosityOS |
 | [arena](skills/engineering/arena/SKILL.md) | Generate several candidates for one task in parallel, pick a base, graft the best parts of the rest into it. | inspired by pstack |
 | [blast-radius](skills/engineering/blast-radius/SKILL.md) | Find what a change breaks *beyond its diff*, then prove the one safety-critical fact by running real code. | inspired by pstack |
 | [why](skills/engineering/why/SKILL.md) | Recover the *rationale* behind code from git, tickets, docs, chat, and observability — cited, with confidence calibrated. | inspired by pstack |
@@ -196,6 +197,9 @@ We write our own prose, but the ideas, framing, and inspiration come from:
   `feedback-to-infrastructure`, and `authority-boundary` skills
   distill ideas from that CC BY 4.0 corpus and related writing; prose here is
   our own rewrite for this library's skill shape.
+
+- **[CuriosityOS](https://github.com/CuriosityOS/full-stack-e2e-review)** — the
+  `full-stack-e2e-review` skill is adapted from their MIT-licensed playbook.
 
 If your work inspired a skill here and you'd like different (or no) attribution,
 open an issue — happy to adjust.
