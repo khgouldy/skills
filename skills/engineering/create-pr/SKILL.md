@@ -45,14 +45,9 @@ not to read an essay.
 ## Opening it
 
 - Use the repo's PR template if one exists.
-- **Default to draft. Always.** Agent-heavy private repos (OPA, rosterhq, …)
-  burn org-shared GitHub Actions / Blacksmith minutes when non-draft PRs are
-  opened or force-pushed. Prefer repo wrappers when present:
-  - `npm run pr:open` → always draft
-  - `npm run pr:ready` → local gate stamp, then undraft + deliberate CI label
-  - Otherwise: `gh pr create --draft …`
-  Only promote when the local suite is green **and** the user wants a merge
-  stamp / human review — never open ready “to see if CI passes.”
+- **Follow the repo's PR convention.** Trunk-based repos merge straight to main once CI is green and review is clean, so open the PR ready for review; don't leave it as a draft.
+- Where a repo still uses drafts on purpose (for example to hold CI minutes), follow that repo's wrappers (`npm run pr:open`, `npm run pr:ready`) instead.
+- **Description format:** lead with a short human-readable opener (what the PR is for; a screenshot is fine), and put the full agent-written description in a collapsed `<details><summary>` block whose summary names the model and effort (for example "Claude Sonnet Medium").
 - Title: imperative and specific (`Fix token drop on cross-host redirect`), not
   `updates` or `wip`.
 

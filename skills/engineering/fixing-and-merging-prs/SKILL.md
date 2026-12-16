@@ -1,6 +1,6 @@
 ---
 name: fixing-and-merging-prs
-description: Use when asked to finalize, pick up, or clean up open PRs — fix failing CI, run the Claude review loop, and auto-merge each one. Triggers include "finalize the open PRs", "fix the oldest PRs", "get CI green and merge", or any unattended PR-finalizing sweep in a repo where other agents may also be working.
+description: Use when asked to finalize, pick up, or clean up open PRs — fix failing CI, run the review loop (roborev), and auto-merge each one. Triggers include "finalize the open PRs", "fix the oldest PRs", "get CI green and merge", or any unattended PR-finalizing sweep in a repo where other agents may also be working.
 ---
 
 # Fixing and Merging PRs
@@ -26,27 +26,26 @@ Sweep all open PRs oldest-first. For each one, run this loop to completion befor
 6. **Re-verify ownership, then push** (step 2 again — agents resume).
 7. **Claude-review loop.** Wait for the `claude-review` check + bot comments; address every finding (fix or explicitly justify); push; repeat until the check is green and **no** unaddressed findings remain.
 8. **Auto-merge.** Confirm the PR is still unowned, **every** required check is green (`gh pr checks <n>` — not just `claude-review`), and no findings are open. Then merge: `gh pr merge <n> --squash --delete-branch`. Use `--auto` instead if you want GitHub to gate the merge on required checks itself. Do **not** merge if any of the three conditions fails — re-enter the loop or stand down.
-9. **Linear status sync (when the repo tracks work in Linear).** Immediately after the PR reaches a terminal outcome for this sweep, update the linked Linear ticket (see below). Skipping Linear is an incomplete finalize — same severity as skipping the merge report.
+9. **Bead status sync (when the PR is tracked by a bead).** Immediately after the PR reaches a terminal outcome for this sweep, update the linked bead (see below). Skipping it is an incomplete finalize — same severity as skipping the merge report.
 10. **Next PR.** Move to the next oldest unowned PR and repeat from step 2 until the open queue is empty or every remaining PR is owned.
 
-## Linear status sync
+## Bead status sync
 
-Skip this section in repos that do not use Linear. Ticket tracking must match GitHub reality after every finalize action. Resolve the ticket key from (in order): PR title/body (`PAR-####`), branch name, commit messages, or existing Linear attachments/links on the PR.
+beads is the tracker (Linear is no longer used). Bead state must match GitHub reality after every finalize action. Resolve the bead id from (in order): PR title/body, branch name, commit messages, or the dispatch job record.
 
-| Outcome this step produced | Linear state | Also |
-|----------------------------|--------------|------|
-| PR **merged** to default branch | **Done** | Comment with PR URL + merge SHA if known; ensure PR link is attached on the issue |
-| PR still open; you are actively fixing CI/review | **In Progress** | Comment with what failed / what you're doing |
-| PR still open; only waiting on CI or human review (no code left) | **In Review** | Attach PR URL if missing |
-| Blocked on a product/infra decision (not code) | **Needs Input** | Comment listing the decision(s) as multi-choice bullets |
-| Skipped — owned by another agent | **leave unchanged** | Do not touch Linear for that ticket |
+| Outcome this step produced | Bead state | Also |
+|----------------------------|------------|------|
+| PR **merged** to default branch **and** verified | **closed** (`bd close <id>`) | Comment with PR URL + merge SHA if known |
+| PR merged but not yet verified | **leave open** | Comment that it is merged and awaiting verification |
+| PR still open; you are actively fixing CI/review | **in progress** | Comment with what failed / what you're doing |
+| Blocked on a product/infra decision (not code) | **blocked** | Comment listing the decision(s) |
+| Skipped — owned by another agent | **leave unchanged** | Do not touch the bead |
 
 **Rules:**
-- Never mark **Done** while the PR is still open.
-- Never leave a merged PR's ticket in **In Review** / **In Progress** / **Needs Input**.
-- If multiple tickets are linked, update **each** one that this PR fully satisfies; for partial delivery, comment residual scope and leave non-complete tickets open with accurate state.
-- Prefer Linear MCP (`save_issue` for `state` + `links`, `save_comment` for the note). Fall back to `linear` CLI only if MCP is unavailable.
-- Report in the final table: `PR # → title → outcome → Linear KEY (status)`.
+- Close a bead only when its work is merged **and** verified; never while the PR is still open.
+- If several beads are linked, close only the ones this PR fully satisfies; comment residual scope on partial ones.
+- Use the `bd` CLI (`bd show`, `bd update`, `bd close <id>`, comments) in the repo that owns the beads.
+- Report in the final table: PR # → title → outcome → bead id (status).
 
 ## Ownership Check — the gate that prevents collisions
 
@@ -99,8 +98,8 @@ The `claude-review` check posts findings as PR comments (author = the review bot
 - "claude-review is green, so I'll merge" → **check ALL required checks (`gh pr checks`), not just the review bot.**
 - "There's one open finding but it's minor, I'll merge anyway" → **no. Every finding addressed first, or don't merge.**
 - Auto-merging a PR that's owned by another agent → **the merge gate requires unowned. Re-check ownership at step 8.**
-- "PR merged, Linear later" → **no. Linear sync is step 9 of the same loop; Done only after merge.**
-- "Marked Done while the PR is still open" → **wrong state. In Review until merge.**
+- "PR merged, bead later" → **no. Bead sync is step 9 of the same loop; close only after merge and verification.**
+- "Closed the bead while the PR is still open" → **wrong. A bead closes only when merged and verified.**
 
 ## Common Mistakes
 
@@ -112,8 +111,8 @@ The `claude-review` check posts findings as PR comments (author = the review bot
 | Eyeball the lint fix | Style rules (quote style, `useLiteralKeys`, semicolons) are exact. Run the pinned tool. |
 | Merge on a green review bot alone | `claude-review` green ≠ CI green. Gate on ALL required checks via `gh pr checks`. |
 | Merge an owned PR because it's green | The auto-merge gate requires unowned. Re-check `git worktree list` at step 8. |
-| Merge without updating Linear | Ticket stays In Review forever; board lies. Always step 9. |
-| Done before merge | Done means on default branch. Open PR → In Review. |
+| Merge without updating the bead | The bead stays open or in progress forever; the tracker lies. Always step 9. |
+| Close the bead before merge and verification | Merged and verified is the only closed state. |
 
 ## When to stand down vs. ask
 

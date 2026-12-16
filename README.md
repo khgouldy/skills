@@ -62,6 +62,10 @@ into our prose, and bump the skill here.
 | [create-pr](skills/engineering/create-pr/SKILL.md) | Open a reviewable PR: focused diff, self-review, a description a reviewer can act on. | inspired by Warp |
 | [resolve-merge-conflicts](skills/engineering/resolve-merge-conflicts/SKILL.md) | Resolve conflicts by honoring both sides' intent — never blindly accept one side. | inspired by Warp |
 | [fixing-and-merging-prs](skills/engineering/fixing-and-merging-prs/SKILL.md) | Take open PRs from red CI to merged without colliding with other agents. | original |
+| [security-and-hardening](skills/engineering/security-and-hardening/SKILL.md) | Threat-model trust boundaries, apply hardening controls, and verify auth, secrets, webhooks, and dependencies. | inspired by Addy Osmani |
+| [observability-and-instrumentation](skills/engineering/observability-and-instrumentation/SKILL.md) | Instrument production code from on-call questions: structured logs, correlation ids, low-cardinality metrics, symptom alerts with runbooks. | inspired by Addy Osmani |
+| [api-and-interface-design](skills/engineering/api-and-interface-design/SKILL.md) | Contract-first APIs: consistent errors, additive changes, versioning for slow-updating mobile clients, correct idempotency keys. | inspired by Addy Osmani |
+| [shipping-and-launch](skills/engineering/shipping-and-launch/SKILL.md) | Pre-launch checklist, staged rollout, rollback triggers, and post-release checks for deploys, EAS builds, and OTA updates. | inspired by Addy Osmani / Anthropic |
 | [arena](skills/engineering/arena/SKILL.md) | Generate several candidates for one task in parallel, pick a base, graft the best parts of the rest into it. | inspired by pstack |
 | [blast-radius](skills/engineering/blast-radius/SKILL.md) | Find what a change breaks *beyond its diff*, then prove the one safety-critical fact by running real code. | inspired by pstack |
 | [why](skills/engineering/why/SKILL.md) | Recover the *rationale* behind code from git, tickets, docs, chat, and observability — cited, with confidence calibrated. | inspired by pstack |
@@ -162,6 +166,13 @@ We write our own prose, but the ideas, framing, and inspiration come from:
 - **[will-ness-ai](https://github.com/will-ness-ai/skills)** — the
   `grilling-frontend-prototyping` composition (grilling + live UI variants) is
   inspired by their fork of Matt's skills set.
+- **[Addy Osmani](https://github.com/addyosmani/agent-skills)** — the
+  `security-and-hardening`, `observability-and-instrumentation`,
+  `api-and-interface-design`, and `shipping-and-launch` skills are inspired by
+  his MIT-licensed agent-skills repo. Prose is our own.
+- **[Anthropic](https://github.com/anthropics/knowledge-work-plugins)** — the
+  deploy-checklist in `shipping-and-launch` draws on their Apache-2.0
+  knowledge-work-plugins.
 - **Jeffrey** — concurrency-bug hunting and metamorphic testing are inspired by
   his skills catalog.
 - **[Warp](https://github.com/warpdotdev/common-skills)** — the PR-creation,
